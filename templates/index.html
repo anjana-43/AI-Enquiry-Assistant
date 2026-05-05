@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Enquiry Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="chat-page">
+        <section class="chat-app">
+            <header class="chat-header">
+                <h1>ABC Institute</h1>
+                <p>AI Enquiry Assistant</p>
+            </header>
+
+            <div id="chatBox" class="chat-box">
+                <div class="message-row">
+                    <div class="message bot">
+                        Hello! I can help with Python and Data Science course enquiries, placements, and next batches.
+                    </div>
+                </div>
+            </div>
+
+            <form id="chatForm" class="chat-form">
+                <input id="messageInput" type="text" placeholder="Type your enquiry..." autocomplete="off">
+                <button type="submit">Send</button>
+            </form>
+
+            <a class="admin-link" href="/admin">Open Admin Dashboard</a>
+        </section>
+    </main>
+
+    <script>
+        const chatBox = document.getElementById("chatBox");
+        const chatForm = document.getElementById("chatForm");
+        const messageInput = document.getElementById("messageInput");
+
+        function addMessage(text, sender) {
+            const row = document.createElement("div");
+            row.className = `message-row ${sender}`;
+
+            const bubble = document.createElement("div");
+            bubble.className = `message ${sender}`;
+            bubble.textContent = text;
+
+            row.appendChild(bubble);
+            chatBox.appendChild(row);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        chatForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const message = messageInput.value.trim();
+            if (!message) {
+                return;
+            }
+
+            addMessage(message, "user");
+            messageInput.value = "";
+
+            try {
+                const response = await fetch("/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+
+                const data = await response.json();
+                addMessage(data.response, "bot");
+            } catch (error) {
+                addMessage("Sorry, something went wrong. Please try again.", "bot");
+            }
+        });
+    </script>
+</body>
+</html>

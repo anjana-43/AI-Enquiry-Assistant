@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="admin-page">
+        <header class="admin-header">
+            <div>
+                <h1>Enquiry Leads</h1>
+                <p>Latest student enquiries captured by the AI assistant.</p>
+            </div>
+            <a class="back-link" href="/">Back to Chat</a>
+        </header>
+
+        {% if leads %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Phone</th>
+                            <th>Preferred Batch</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for lead in leads %}
+                            <tr>
+                                <td>{{ lead.id }}</td>
+                                <td>{{ lead.name }}</td>
+                                <td>{{ lead.course }}</td>
+                                <td>{{ lead.phone }}</td>
+                                <td>{{ lead.batch_preferred }}</td>
+                                <td>{{ lead.timestamp }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">No enquiries captured yet.</div>
+        {% endif %}
+    </main>
+</body>
+</html>
